@@ -15,8 +15,21 @@ export async function listProducts(params: { keyword?: string; categoryId?: stri
   const query = new URLSearchParams();
   if (params.keyword) query.set('keyword', params.keyword);
   if (params.categoryId) query.set('category_id', params.categoryId);
-  const data = await requestJSON<{ items: ProductCard[] }>(`/products?${query.toString()}`);
-  return data.items;
+  const products = new Map<string, ProductCard>();
+  query.set('page_size', '100');
+  let page = 1;
+  let received = 0;
+  while (true) {
+    query.set('page', String(page));
+    const data = await requestJSON<{ items: ProductCard[]; total: number }>(`/products?${query.toString()}`);
+    for (const item of data.items) {
+      if (!products.has(item.productId)) products.set(item.productId, item);
+    }
+    received += data.items.length;
+    if (data.items.length === 0 || received >= data.total) break;
+    page += 1;
+  }
+  return Array.from(products.values());
 }
 
 export async function getProduct(productId: string): Promise<ProductDetail | undefined> {

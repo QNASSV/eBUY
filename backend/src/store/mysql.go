@@ -1518,6 +1518,10 @@ func (s *MySQLStore) SearchProducts(ctx context.Context, query string) []domain.
 }
 
 func (s *MySQLStore) SearchProductsLimit(ctx context.Context, query string, vectorLimit int) []domain.ProductCard {
+	exact := s.queryProductCards(ctx, productCardSelect()+" WHERE "+activeProductCardPredicate()+" AND p.name = ? ORDER BY p.sort_order, p.product_id", strings.TrimSpace(query))
+	if len(exact) > 0 {
+		return exact
+	}
 	items := s.ListProducts(ctx, query, "")
 	if vectorLimit <= 0 {
 		vectorLimit = 40
@@ -1640,7 +1644,7 @@ func (s *MySQLStore) ListProducts(ctx context.Context, keyword string, categoryI
 func (s *MySQLStore) ListProductsPage(ctx context.Context, keyword string, categoryID string, page int, pageSize int) ([]domain.ProductCard, int) {
 	page, pageSize = normalizePage(page, pageSize)
 	query, args := productListQuery(keyword, categoryID)
-	countQuery := strings.Replace(query, productCardSelect(), "SELECT COUNT(*)", 1)
+	countQuery := "SELECT COUNT(*) " + productCardFrom() + strings.TrimPrefix(query, productCardSelect())
 	total := 0
 	_ = s.db.QueryRowContext(ctx, countQuery, args...).Scan(&total)
 	query += " ORDER BY p.sort_order, p.product_id LIMIT ? OFFSET ?"
@@ -4040,10 +4044,14 @@ func productCardSelect() string {
 			p.name, p.brand, p.category_id, p.image_url, p.price, p.market_price,
 			p.stock_status, p.status, p.tags_json, p.selling_points_json, p.recommend_reason,
 			p.risk_notes_json
-		FROM products p
+		` + productCardFrom()
+}
+
+func productCardFrom() string {
+	return `FROM products p
 		JOIN merchants m ON m.merchant_id = p.merchant_id
 		LEFT JOIN categories c ON c.category_id = p.category_id
-		LEFT JOIN product_skus ps ON ps.product_id = p.product_id AND ps.is_default = TRUE
+		LEFT JOIN (SELECT product_id, MIN(sku_id) AS sku_id FROM product_skus WHERE is_default = TRUE GROUP BY product_id) ps ON ps.product_id = p.product_id
 	`
 }
 

@@ -93,6 +93,7 @@ func (r *Runtime) finalOutputRulesPrompt(ctx context.Context, plan runPlan) stri
 		extras = append(extras, "search_knowledge 返回的资料片段只能作为依据引用，不要编造未出现在工具结果中的内容。")
 	}
 	if containsString(policy.Tools, toolSearchProducts) {
+		extras = append(extras, "买家询问配件是否适配时，区分买家的设备型号与商品标题中的型号。若买家型号未知，先追问；若商品标题或规格明确列出该型号，可引用原文确认；若只标注品牌、系列名、技术商标或商品类型，且没有明确的适配型号或双方可核对的规格，请说明商家缺少的资料，不能推断本商品的兼容性、接口、功率或充电方式。不要把一个型号的结论扩大到整个系列。")
 		extras = append(extras, "商品检索结果如果没有可靠命中，不得把候选商品当作推荐或挂品；只能用用户能理解的话说明当前商品库暂时没有找到符合条件的商品。")
 	}
 	if containsString(policy.Tools, toolSearchImage) {
