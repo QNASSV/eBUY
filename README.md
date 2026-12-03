@@ -22,7 +22,13 @@ eBUY 聚焦电商购前决策。买家描述用途和预算，导购从在售商
 | 办公室用，哪款更安静？ | 结合商品参数、卖点和商家资料解释理由 | 能指出支持“静音”的资料；信息缺失时明确说明 |
 | 刚才那款还能买吗？ | 使用商家维护的价格、库存和在售状态 | 商品调价或下架后，用同一句话重测，检查推荐是否随之变化 |
 
-## 买家端实拍
+## 买家端使用示例
+
+**预算 150 元，想买一个 iPhone 充电器。** 买家在对话中说出品类和预算，导购从在售货架找到 Apple iPhone 充电器，说明 **¥143.93** 符合预算，并返回可查看详情或加入购物车的商品卡片。
+
+<img src="docs/portfolio/buyer-budget-example.png" alt="Android 买家端实拍，买家询问 150 元以内的 iPhone 充电器，导购返回售价 143.93 元的商品卡片" width="320">
+
+## 买家端首页
 
 <img src="docs/portfolio/buyer-home.png" alt="eBUY 安卓买家端首页，展示推荐问题、文本输入和语音入口" width="280">
 
@@ -40,7 +46,7 @@ eBUY 聚焦电商购前决策。买家描述用途和预算，导购从在售商
 需要 Docker Compose、Go、Node.js，以及用于买家端的 Android SDK。先启动中间件，再分别运行 API 和 Web 后台。
 
 ```sh
-docker compose -f deployments/docker-compose.yml up -d
+docker compose -f deployments/docker-compose.yml up -d mysql
 # 在 backend 目录运行
 go run ./cmd/api
 # 在另一个终端的 frontend 目录运行
@@ -48,6 +54,6 @@ npm ci
 npm run dev
 ```
 
-Web 后台使用本机 5173 端口，API 使用 8080 端口。Android 调试包默认通过 `10.0.2.2:8080/api/v1` 访问宿主机。真实模型调用需要自行配置密钥。
+Web 后台使用本机 5173 端口，API 使用 8080 端口。Android 调试包默认通过 `10.0.2.2:8080/api/v1` 访问宿主机。上述命令启动基础演示。想复现实拍中的商品，可以按部署指南导入扩展货架。真实模型调用需要自行配置密钥。
 
 [部署与演示账号](docs/deployment.md) · [Android 客户端](android-native) · [商家和管理员 Web](frontend) · [Go 后端](backend)

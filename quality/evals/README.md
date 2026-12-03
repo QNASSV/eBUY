@@ -2,6 +2,12 @@
 
 本目录按 `.ai/prd/质量体系需求_v1.md` 落地三类测评。测评数据统一放在 `quality/data/eval`，脚本输出 JSON 到 `quality/reports`。
 
+## 运行准备
+
+先按 [本地演示指南](../../docs/deployment.md) 启动 API。需要复现扩展货架用例时，先在演示库导入商品数据。模型相关用例需要配置可用的对话模型，向量及图片相关用例需要相应检索服务。
+
+[作品集中的评测案例](../../docs/portfolio/product-design-and-validation.md)记录了预算筛选、配件适配和同会话价格更新的验证过程。
+
 ## 1. Agent 端到端测评
 
 输入：用户 query。

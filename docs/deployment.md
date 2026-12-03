@@ -2,12 +2,18 @@
 
 ## 启动顺序
 
-1. 准备 Docker Compose、Go 1.24 或兼容版本、支持 Vite 7 的 Node.js 和 npm。在仓库根目录执行 README 中的 Compose 命令，等待 MySQL 就绪。
+1. 准备 Docker Compose、Go 1.24 或兼容版本、支持 Vite 7 的 Node.js 和 npm。在仓库根目录执行 README 中的 Compose 命令，等待 MySQL 就绪。基础演示只需启动 mysql 服务。
 2. 在 backend 目录执行 `go run ./cmd/api`。浏览器访问 `http://127.0.0.1:8080/api/v1/health`，预期返回 `{"status":"ok"}`。
 3. 在 frontend 目录执行 `npm ci` 和 `npm run dev`，打开 `http://127.0.0.1:5173`。后台通过 Vite 代理访问 API。
 4. 用 Android Studio 打开 android-native，配置 SDK 35，创建并启动 Android 虚拟设备，然后运行 app 的 debug 版本。模拟器通过 `http://10.0.2.2:8080/api/v1` 连接本机。拼音输入和语音转写取决于虚拟设备安装的输入法及识别服务。
 
 仓库内的 Compose 文件列出了六个中间件及镜像版本。本地验证中，MinIO 的指定镜像无法直接拉取，使用了 MinIO 上游相同发布标签 `RELEASE.2025-04-22T22-12-26Z` 的本地构建。这里提供源码，未分发模拟器、模型密钥或运行数据库。
+
+## 扩展商品货架
+
+基础演示自动初始化 3 件商品。在用于演示的数据库上，于 backend 目录运行 go run ./cmd/import-products，可从仓库数据导入 294 件商品。干净测试库导入后共读取到 297 件商品。该导入会写入商品、SKU 和知识库，并清理旧版数据集类目，请对演示库执行。可用 MYSQL_DSN 指定目标库。
+
+真实导购回答需要可用的模型密钥。将环境变量设在启动 API 的进程中，或者通过可写的动态配置管理模型。根目录的 .env.example 提供配置参考，API 入口从进程环境读取变量。
 
 ## 本地演示账号
 
