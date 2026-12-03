@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'xzxg-shop-native'
+rootProject.name = 'eBUY'
 include ':app'

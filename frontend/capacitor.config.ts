@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.xzxg.shop',
-  appName: '小猪小狗导购',
+  appName: 'eBUY',
   webDir: 'dist',
   bundledWebRuntime: false,
   server: {

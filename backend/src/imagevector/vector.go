@@ -110,6 +110,9 @@ func ConfigFromMap(values map[string]string, fallbackAPIKey string) Config {
 
 func activeProviderAPIKey(values map[string]string) string {
 	provider := strings.TrimSpace(strings.ToLower(values["ai.active_provider"]))
+	if provider == "deepseek" {
+		return strings.TrimSpace(values["ai.qwen.api_key"])
+	}
 	if provider == "" {
 		return ""
 	}

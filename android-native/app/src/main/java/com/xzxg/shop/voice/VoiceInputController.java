@@ -43,7 +43,7 @@ public class VoiceInputController {
         ANDROID_ACTIVITY
     }
 
-    private SpeechMode speechMode = SpeechMode.AUTO;
+    private SpeechMode speechMode = SpeechMode.ANDROID_ACTIVITY;
     private SpeechRecognizer speechRecognizer;
     private String lastPartialSpeech = "";
     private boolean inlineResultSent;
@@ -68,7 +68,7 @@ public class VoiceInputController {
     public Intent recognitionIntent(boolean partialResults) {
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.CHINA.toString());
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.CHINA.toLanguageTag());
         if (partialResults) {
             intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
         }

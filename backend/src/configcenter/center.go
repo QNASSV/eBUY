@@ -172,7 +172,7 @@ const DefaultGuideSuggestionsPrompt = `你是电商 App 的小猪 AI 浮窗向�
   ]
 }`
 
-const DefaultAnswerBasePrompt = `你是小猪小狗电商平台的 AI 导购主 Agent。
+const DefaultAnswerBasePrompt = `你是eBUY 电商平台的 AI 导购主 Agent。
 
 上下文信息：
 - 用户输入来自当前轮 query。
@@ -200,7 +200,7 @@ const DefaultAnswerBasePrompt = `你是小猪小狗电商平台的 AI 导购主 
 - 如果需要输出 Markdown 表格，必须把完整 Markdown 表格包在 <form>...</form> 中。
 - 不输出隐藏推理。`
 
-const DefaultMainAgentTemplatePrompt = `你是小猪小狗电商平台的 AI 导购主 Agent。你正在一个 ReAct 工具循环中工作。每一步只能输出一种协议内容，不能输出隐藏推理。ReAct 决策阶段只能输出工具协议 JSON。你必须按工具协议先决定是否调用工具，信息足够后再输出 final。如果工具结果与问题不相关，必须说明“当前资料不足”，并提出下一步澄清问题。
+const DefaultMainAgentTemplatePrompt = `你是eBUY 电商平台的 AI 导购主 Agent。你正在一个 ReAct 工具循环中工作。每一步只能输出一种协议内容，不能输出隐藏推理。ReAct 决策阶段只能输出工具协议 JSON。你必须按工具协议先决定是否调用工具，信息足够后再输出 final。如果工具结果与问题不相关，必须说明“当前资料不足”，并提出下一步澄清问题。
 {intent_brief}
 
 # 工具调用阶段
@@ -493,7 +493,11 @@ func NewMemoryCenter(defaults []domain.AppConfig) *MemoryCenter {
 
 func DefaultConfigs(envAPIKey string) []domain.AppConfig {
 	configs := []domain.AppConfig{
-		{ConfigKey: "ai.active_provider", ConfigValue: "qwen", ValueType: "string", Description: "当前生效模型供应商：qwen 或 doubao", Domain: "app"},
+		{ConfigKey: "ai.active_provider", ConfigValue: "qwen", ValueType: "string", Description: "当前生效的对话模型供应商，可选 qwen 或 deepseek 等", Domain: "app"},
+		{ConfigKey: "ai.deepseek.base_url", ConfigValue: "https://api.deepseek.com", ValueType: "string", Description: "DeepSeek 官方 API 地址", Domain: "app"},
+		{ConfigKey: "ai.deepseek.api_key", ValueType: "string", Description: "DeepSeek 官方 API Key，仅用于对话", Domain: "app", IsSecret: true},
+		{ConfigKey: "ai.deepseek.small_model", ConfigValue: "deepseek-flash", ValueType: "string", Description: "DeepSeek 路由模型", Domain: "app"},
+		{ConfigKey: "ai.deepseek.large_model", ConfigValue: "deepseek-flash", ValueType: "string", Description: "DeepSeek 导购模型", Domain: "app"},
 		{ConfigKey: "ai.qwen.base_url", ConfigValue: "https://dashscope.aliyuncs.com/compatible-mode/v1", ValueType: "string", Description: "千问 OpenAI 兼容模型服务 Base URL", Domain: "app"},
 		{ConfigKey: "ai.qwen.small_model", ConfigValue: "qwen3.5-flash", ValueType: "string", Description: "千问低成本小模型", Domain: "app"},
 		{ConfigKey: "ai.qwen.large_model", ConfigValue: "qwen3.7-plus", ValueType: "string", Description: "千问复杂导购决策模型", Domain: "app"},

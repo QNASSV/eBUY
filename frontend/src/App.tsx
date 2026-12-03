@@ -52,7 +52,7 @@ export function App() {
         <div className="brand">
           <span className="brand-mark">AI</span>
           <div>
-            <strong>小猪小狗导购</strong>
+            <strong>eBUY</strong>
             <small>Agent-first shop</small>
           </div>
         </div>

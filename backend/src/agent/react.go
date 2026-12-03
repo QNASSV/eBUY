@@ -548,7 +548,7 @@ func (r *Runtime) finalSystemPromptForPlan(ctx context.Context, plan runPlan) st
 	intentPrompt := normalizeIntentPromptForRuntime(r.stringConfig(ctx, "agent.prompt.intent."+intent, configcenter.DefaultIntentPrompt(intent)))
 	brief, outputRules := splitIntentPrompt(intentPrompt)
 	parts := []string{
-		"你是小猪小狗电商平台的 AI 导购主 Agent。最终回答阶段只输出中文自然语言，不输出隐藏推理。",
+		"你是eBUY 电商平台的 AI 导购主 Agent。最终回答阶段只输出中文自然语言，不输出隐藏推理。",
 		brief,
 		"输出规范：\n" + r.finalOutputRulesPrompt(ctx, plan),
 	}

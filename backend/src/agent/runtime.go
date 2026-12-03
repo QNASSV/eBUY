@@ -666,11 +666,12 @@ func (r *Runtime) refreshDynamicConfig(ctx context.Context) {
 		models.LargeModel = value
 	}
 	if provider := activeModelProvider(values); provider != "" {
+		models.Provider = provider
 		prefix := "ai." + provider + "."
 		if value := strings.TrimSpace(values[prefix+"base_url"]); value != "" {
 			models.BaseURL = value
 		}
-		if value := strings.TrimSpace(values[prefix+"api_key"]); value != "" {
+		if value := strings.TrimSpace(values[prefix+"api_key"]); value != "" || provider == "deepseek" {
 			models.APIKey = value
 		}
 		if value := strings.TrimSpace(values[prefix+"small_model"]); value != "" {
@@ -771,7 +772,7 @@ func buildAnswer(query string, plan runPlan, products []domain.ProductCard) stri
 		return nonGuideResponse(query)
 	}
 	if !plan.UsesCatalog() {
-		return "你好，我是小猪小狗 AI 导购。你可以告诉我预算、品类、使用场景或想对比的商品，我会帮你缩小选择范围。"
+		return "你好，我是eBUY AI 导购。你可以告诉我预算、品类、使用场景或想对比的商品，我会帮你缩小选择范围。"
 	}
 	if len(products) == 0 {
 		return "我暂时没有检索到足够的商品数据，可以先补充预算、使用场景和偏好，我会继续缩小范围。"
@@ -792,7 +793,7 @@ func nonGuideResponse(query string) string {
 	case containsAny(query, []string{"售后", "退货", "退款", "保修", "换货", "投诉", "改地址", "发票"}):
 		return "这类问题属于售后或订单服务，不进入导购细分。具体规则需要以平台和商家政策为准；如果你是在下单前评估风险，可以告诉我商品名称，我会帮你看需要重点确认什么。"
 	case isGreeting(query):
-		return "你好，我是小猪小狗 AI 导购。你可以告诉我想买的品类、预算、用途，或直接说“帮我推荐一款手机”。"
+		return "你好，我是eBUY AI 导购。你可以告诉我想买的品类、预算、用途，或直接说“帮我推荐一款手机”。"
 	default:
 		return "这个请求暂时不属于商品选购导购链路。你可以换成商品推荐、对比、搭配、场景清单或商品详情问题，我会继续帮你筛选。"
 	}

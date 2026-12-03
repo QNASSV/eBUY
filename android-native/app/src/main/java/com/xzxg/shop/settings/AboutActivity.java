@@ -37,7 +37,7 @@ public class AboutActivity extends BaseShopActivity {
         page.setPadding(ShopUi.dp(this, 16), ShopUi.dp(this, 16), ShopUi.dp(this, 16), ShopUi.dp(this, 16));
         scroll.addView(page, new ScrollView.LayoutParams(-1, -2));
 
-        page.addView(ShopUi.card(this, "小猪小狗导购", "Version: " + BuildConfig.VERSION_NAME + "\n由 AI 大模型提供支持"));
+        page.addView(ShopUi.card(this, "eBUY", "Version: " + BuildConfig.VERSION_NAME + "\n由 AI 大模型提供支持"));
 
         content.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(content);

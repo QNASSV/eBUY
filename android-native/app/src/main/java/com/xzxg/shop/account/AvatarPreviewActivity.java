@@ -86,7 +86,7 @@ public class AvatarPreviewActivity extends BaseShopActivity {
                 if (bitmap == null) {
                     throw new IllegalArgumentException("头像图片不可用");
                 }
-                String saved = MediaStore.Images.Media.insertImage(getContentResolver(), bitmap, "xzxg_avatar_" + System.currentTimeMillis(), "小猪小狗导购头像");
+                String saved = MediaStore.Images.Media.insertImage(getContentResolver(), bitmap, "xzxg_avatar_" + System.currentTimeMillis(), "eBUY 导购头像");
                 bitmap.recycle();
                 runOnUiThread(() -> showToastLine(saved == null ? "保存失败" : "已保存到相册"));
             } catch (Exception error) {

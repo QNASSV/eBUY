@@ -17,11 +17,24 @@ import (
 const defaultDashScopeBaseURL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 
 type ModelConfig struct {
+	Provider       string
 	BaseURL        string
 	APIKey         string
 	SmallModel     string
 	LargeModel     string
 	EnableThinking bool
+}
+
+func (c ModelConfig) setThinking(body map[string]any) {
+	if c.Provider == "deepseek" {
+		mode := "disabled"
+		if c.EnableThinking {
+			mode = "enabled"
+		}
+		body["thinking"] = map[string]string{"type": mode}
+		return
+	}
+	body["enable_thinking"] = c.EnableThinking
 }
 
 func (c ModelConfig) withDefaults() ModelConfig {
@@ -93,11 +106,11 @@ func (c *LLMClient) Complete(ctx context.Context, model string, messages []ChatM
 	}
 
 	requestBody := map[string]any{
-		"model":           model,
-		"messages":        messages,
-		"temperature":     temperature,
-		"enable_thinking": config.EnableThinking,
+		"model":       model,
+		"messages":    messages,
+		"temperature": temperature,
 	}
+	config.setThinking(requestBody)
 	payload, err := json.Marshal(requestBody)
 	if err != nil {
 		return "", fmt.Errorf("marshal llm request: %w", err)
@@ -161,12 +174,12 @@ func (c *LLMClient) Stream(ctx context.Context, model string, messages []ChatMes
 	}
 
 	requestBody := map[string]any{
-		"model":           model,
-		"messages":        messages,
-		"temperature":     temperature,
-		"stream":          true,
-		"enable_thinking": config.EnableThinking,
+		"model":       model,
+		"messages":    messages,
+		"temperature": temperature,
+		"stream":      true,
 	}
+	config.setThinking(requestBody)
 	payload, err := json.Marshal(requestBody)
 	if err != nil {
 		return fmt.Errorf("marshal llm stream request: %w", err)

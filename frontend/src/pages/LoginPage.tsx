@@ -37,7 +37,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
         <div className="brand login-brand">
           <span className="brand-mark">AI</span>
           <div>
-            <strong>小猪小狗导购</strong>
+            <strong>eBUY</strong>
             <small>后台管理入口</small>
           </div>
         </div>
